@@ -1,0 +1,13 @@
+quantidade,ordem,etapa,prop1,prop2,prop3,prop4,prop5,valida
+1000,crescente,apos_insercao,1,1,1,1,1,1
+1000,crescente,apos_remocao_50pct,1,1,1,1,1,1
+1000,decrescente,apos_insercao,1,1,1,1,1,1
+1000,decrescente,apos_remocao_50pct,1,1,1,1,1,1
+10000,crescente,apos_insercao,1,1,1,1,1,1
+10000,crescente,apos_remocao_50pct,1,1,1,1,1,1
+10000,decrescente,apos_insercao,1,1,1,1,1,1
+10000,decrescente,apos_remocao_50pct,1,1,1,1,1,1
+100000,crescente,apos_insercao,1,1,1,1,1,1
+100000,crescente,apos_remocao_50pct,1,1,1,1,1,1
+100000,decrescente,apos_insercao,1,1,1,1,1,1
+100000,decrescente,apos_remocao_50pct,1,1,1,1,1,1

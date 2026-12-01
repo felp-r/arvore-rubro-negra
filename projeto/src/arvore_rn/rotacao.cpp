@@ -1,8 +1,11 @@
 #include "../../include/arvore_rn/rotacao.hpp"
 
+// Inicializa o contador global de rotacoes
+long long total_rotacoes = 0;
 
 // Move um no para a esquerda e o seu filho direito para a posicao de pai
 void rotacionar_esquerda(ArvoreRN *arvore, NoFLA *x){
+    total_rotacoes++;   // Incrementa o contador de rotacoes
     NoFLA *y = x->dir;  // y é o filho direito de x
 
     // 1. O filho esquerdo de y passa a ser o filho direito de x
@@ -27,6 +30,7 @@ void rotacionar_esquerda(ArvoreRN *arvore, NoFLA *x){
 
 // Move um no para a direita e o seu filho esquerdo para a posicao de pai
 void rotacionar_direita(ArvoreRN *arvore, NoFLA *y){
+    total_rotacoes++;   // Incrementa o contador de rotacoes
     NoFLA *x = y->esq;  // x é o filho esquerdo de y
 
     // 1. O filho direito de x passa a ser o filho esquerdo de y

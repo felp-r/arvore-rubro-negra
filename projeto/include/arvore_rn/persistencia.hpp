@@ -1,5 +1,5 @@
-#ifndef PERSISTENCIA_H
-#define PERSISTENCIA_H
+#ifndef PERSISTENCIA_HPP
+#define PERSISTENCIA_HPP
 
 #include "./arvore_rn.hpp"
 #include <string>

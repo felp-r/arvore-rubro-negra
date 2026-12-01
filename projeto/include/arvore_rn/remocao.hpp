@@ -1,5 +1,5 @@
-#ifndef REMOCAO_H
-#define REMOCAO_H
+#ifndef REMOCAO_HPP
+#define REMOCAO_HPP
 
 #include "./arvore_rn.hpp"
 

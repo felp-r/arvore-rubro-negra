@@ -1,5 +1,5 @@
-#ifndef GERADOR_DADOS
-#define GERADOR_DADOS
+#ifndef GERADOR_DADOS_HPP
+#define GERADOR_DADOS_HPP
 
 #include <vector>
 

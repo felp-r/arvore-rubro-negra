@@ -1,5 +1,5 @@
-#ifndef BUSCA_H
-#define BUSCA_H
+#ifndef BUSCA_HPP
+#define BUSCA_HPP
 
 #include "./arvore_rn.hpp"
 

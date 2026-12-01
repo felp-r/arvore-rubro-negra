@@ -1,3 +1,6 @@
+#ifndef ARVORE_ABB_HPP
+#define ARVORE_ABB_HPP
+
 struct No{
     int chave;
     No *esq;
@@ -22,3 +25,6 @@ No* encontrar_minimo_abb(ArvoreABB *arvore, No *no);
 
 void liberar_nos_abb(ArvoreABB *arvore, No *no);
 void liberar_arvore_abb(ArvoreABB *arvore);
+
+
+#endif

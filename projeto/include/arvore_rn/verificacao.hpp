@@ -1,5 +1,5 @@
-#ifndef VERIFICACAO_H
-#define VERIFICACAO_H
+#ifndef VERIFICACAO_HPP
+#define VERIFICACAO_HPP
 
 #include "./arvore_rn.hpp"
 

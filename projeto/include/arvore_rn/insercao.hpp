@@ -1,5 +1,5 @@
-#ifndef INSERCAO_H
-#define INSERCAO_H
+#ifndef INSERCAO_HPP
+#define INSERCAO_HPP
 
 #include "./arvore_rn.hpp"
 
