@@ -1,0 +1,4 @@
+quantidade,altura_original,altura_carregada,nos_original,nos_carregada,arvores_identicas,arvore_carregada_valida
+1000,17,17,1000,1000,1,1
+10000,24,24,10000,10000,1,1
+100000,31,31,100000,100000,1,1

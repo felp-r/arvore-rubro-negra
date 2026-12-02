@@ -19,7 +19,7 @@ void inserir(ArvoreRN *arvore, int valor){
             x = x->dir;
         } else {
             // A chave ja existe na arvore
-            cout << "\nA arvore ja possui um nó com esta chave: " << valor << "\n";
+            cout << "\nA arvore ja possui um no com esta chave: " << valor << "\n";
             return;
         }
     }

@@ -1,4 +1,4 @@
-#include "../include/arvore_rn/verificacao.hpp"
+#include "../../include/arvore_rn/verificacao.hpp"
 
 // Verifica a propriedade 1: Todo no é vermelho ou preto
 bool verificar_propriedade1(ArvoreRN *arvore, NoFLA *no){

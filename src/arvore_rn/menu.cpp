@@ -49,7 +49,7 @@ void menu(ArvoreRN *arvore){
                 if(busca != arvore->NIL)
                     cout << "A chave " << valor << " foi encontrada.\n";
                 else
-                    cout << "A chave " << valor << " não foi encontrada.\n";
+                    cout << "A chave " << valor << " nao foi encontrada.\n";
                 
                 break;
             }
@@ -65,20 +65,20 @@ void menu(ArvoreRN *arvore){
                     cout << "A chave " << valor << " foi removida.\n";
                 }
                 else
-                    cout << "A chave " << valor << " não existe.\n";
+                    cout << "A chave " << valor << " nao existe.\n";
 
                 break;
             }
 
             case 4:{
-                cout << "Impressão das chaves em ordem crescente:\n";
+                cout << "Impressao das chaves em ordem crescente:\n";
                 exibir_em_ordem(arvore);
                 cout << "\n";
                 break;
             }
 
             case 5:{
-                cout << "Impressão da arvore indentada:\n";
+                cout << "Impressao da arvore indentada:\n";
                 exibir_arvore_indentada(arvore);
                 break;
             }
@@ -87,12 +87,12 @@ void menu(ArvoreRN *arvore){
                 NoFLA *min = minimo(arvore);
                 NoFLA *max = maximo(arvore);
 
-                if(min->chave == -1 || max->chave == -1){
-                    cout << "Árvore vazia.\n";
+                if(min == arvore->NIL || max == arvore->NIL){
+                    cout << "Arvore vazia.\n";
                 }
                 else{
-                    cout << "Valor mínimo: " << min->chave << "\n";
-                    cout << "Valor máximo: " << max->chave << "\n"; 
+                    cout << "Valor minimo: " << min->chave << "\n";
+                    cout << "Valor maximo: " << max->chave << "\n"; 
                 }
 
                 break;
@@ -104,20 +104,20 @@ void menu(ArvoreRN *arvore){
 
                 cout << "Altura: ";
                 if(alt == -1)
-                    cout << "Árvore vazia.\n";
+                    cout << "Arvore vazia.\n";
                 else
                     cout << alt << "\n";
 
-                cout << "Número de nós: " << nroNos << "\n";
+                cout << "Numero de nos: " << nroNos << "\n";
 
                 break;
             }
             
             case 8:{
                 if(verificar_arvore(arvore))
-                    cout << "Árvore Rubro-Negra válida!\n";
+                    cout << "Arvore Rubro-Negra valida!\n";
                 else
-                    cout << "Árvore Rubro-Negra inválida!\n";
+                    cout << "Arvore Rubro-Negra invalida!\n";
 
                 break;
             }
@@ -144,7 +144,7 @@ void menu(ArvoreRN *arvore){
             }
 
             default:{
-                cout << "Opção inválida!\n";
+                cout << "Opcao invalida!\n";
                 break;
             }
         }

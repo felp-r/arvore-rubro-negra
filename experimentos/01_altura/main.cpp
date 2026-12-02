@@ -30,7 +30,7 @@ void testar_altura(int quantidade, bool crescente){
 
     cout << "\nAltura das arvores em ordem " << ordem << "\n";
     cout << "Arvore Rubro-Negra: " << altura_rn << "\n";
-    cout << "Arvore de Busca Binária: " << altura_abb_comum << "\n";
+    cout << "Arvore de Busca Binaria: " << altura_abb_comum << "\n";
 
     salvar_csv(
         "resultados/dados/altura.csv",

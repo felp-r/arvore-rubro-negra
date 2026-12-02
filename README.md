@@ -406,24 +406,127 @@ g++ -std=c++17 -Iinclude \
 - A execução de cada experimento é independente, permitindo avaliar individualmente os resultados obtidos.
 - Caso os arquivos CSV sejam acumulados entre diferentes execuções, é necessário considerar essa característica durante a análise dos resultados.
 
-## 10. Resultados Esperados
+--- 
+## 10. Análise dos Resultados Experimentais
 
-Os resultados dos experimentos devem ser apresentados por meio de tabelas e gráficos.
+### 10.1 Comparação da altura das árvores
 
-Devem ser incluídos:
+![Gráfico de comparação de altura: ARN vs ABB](./resultados/graficos/comparacao_altura.png)
 
-1. Comparação da altura média da Árvore Rubro-Negra com a ABB para chaves em ordem crescente.
-2. Tempo de execução de cada operação, em microssegundos (`µs`), para cada valor de `N`.
-3. Número médio de rotações por inserção.
-4. Taxa de sucesso na verificação das cinco propriedades.
+![Gráfico de comparação de altura: ARN vs ABB (escala logarítmica)](./resultados/graficos/comparacao_altura_log.png)
+
+Os experimentos demonstraram uma diferença significativa entre as alturas da Árvore Rubro-Negra e da Árvore Binária de Busca convencional (ABB), considerando inserções em ordem crescente e decrescente.
+
+A Árvore Rubro-Negra apresentou alturas de 17, 24 e 31 para conjuntos de 1.000, 10.000 e 100.000 elementos, respectivamente. Além disso, os resultados foram iguais para as duas ordens de inserção, demonstrando que o balanceamento é mantido independentemente da sequência utilizada.
+
+Por outro lado, a ABB apresentou alturas equivalentes à quantidade de elementos inseridos: 1.000, 10.000 e 100.000. Isso ocorre porque a inserção ordenada provoca a degeneração da estrutura, fazendo com que ela se aproxime de uma lista encadeada.
+
+Os resultados evidenciam a importância das operações de balanceamento da Árvore Rubro-Negra, que permitem manter uma altura limitada por uma função logarítmica, enquanto a ABB pode atingir altura linear no pior caso.
+
+Dessa forma, a Árvore Rubro-Negra consegue preservar a complexidade O(log n) no pior caso para suas operações fundamentais, enquanto a ABB pode apresentar complexidade O(n) quando degenerada.
 
 ---
 
-## 11. Requisitos de Implementação e Apresentação
+### 10.2 Comparação do tempo de execução das operações
 
-- Utilizar C ou C++ puro, sem dependências externas.
-- Restringir ao máximo o uso de bibliotecas e algoritmos padrão da linguagem.
-- Desenvolver código modularizado, separando arquivos `.h` e `.c`/`.cpp`.
-- Implementar testes para validar as operações.
-- Desenvolver o menu interativo padronizado.
-- Implementar a persistência em arquivo binário.
+#### Tempo médio
+
+![Gráfico de linhas para comparação do tempo médio da operação de inserção: ARN vs ABB](./resultados/graficos/tempo_operacao_insercao.png)
+
+![Gráfico de linhas para comparação do tempo médio da operação de busca: ARN vs ABB](./resultados/graficos/tempo_operacao_busca.png)
+
+![Gráfico de linhas para comparação do tempo médio da operação de remoção: ARN vs ABB](./resultados/graficos/tempo_operacao_remocao.png)
+
+Os gráficos apresentam uma comparação entre os tempos médios de execução das operações de inserção, busca e remoção nas duas estruturas, considerando conjuntos de 1.000, 10.000 e 100.000 elementos.
+
+Na operação de busca, a Árvore Rubro-Negra apresentou tempos significativamente menores, com valores próximos de 0,05 µs para 1.000 elementos e aproximadamente 0,1 µs para 100.000 elementos. Na ABB, os tempos cresceram de aproximadamente 1 µs para cerca de 600 µs no maior conjunto.
+
+Na inserção, observa-se comportamento semelhante. A Árvore Rubro-Negra manteve tempos médios próximos de 0,1 µs a 0,15 µs, enquanto a ABB apresentou crescimento expressivo, chegando a aproximadamente 600 µs para 100.000 elementos.
+
+Na remoção, a Árvore Rubro-Negra também apresentou tempos reduzidos, permanecendo abaixo de aproximadamente 0,25 µs nos cenários avaliados. Já a ABB atingiu valores próximos de 400 µs para 100.000 elementos.
+
+Essa diferença está relacionada à altura das estruturas. Na ABB, a inserção ordenada provoca degeneração, aumentando a quantidade de nós percorridos durante as operações. Na Árvore Rubro-Negra, as rotações e recolorações mantêm o balanceamento, reduzindo o custo dos percursos.
+
+Portanto, os resultados demonstram que a Árvore Rubro-Negra apresenta melhor desempenho médio nas três operações avaliadas, principalmente conforme aumenta a quantidade de elementos.
+
+#### Tempo total
+
+![Gráfico do tempo total da operação de inserção: ARN vs ABB](./resultados/graficos/tempo_total_insercao.png)
+
+![Gráfico do tempo total da operação de busca: ARN vs ABB](./resultados/graficos/tempo_total_busca.png)
+
+![Gráfico do tempo total da operação de remoção: ARN vs ABB](./resultados/graficos/tempo_total_remocao.png)
+
+Os gráficos de tempo total apresentam o custo acumulado das operações realizadas sobre cada estrutura, permitindo observar o impacto do desempenho individual ao longo de um conjunto de operações.
+
+Na busca, a Árvore Rubro-Negra apresentou tempo total próximo de 11.000 µs para 100.000 elementos, enquanto a ABB alcançou aproximadamente 60.000.000 µs.
+
+Na inserção, a Árvore Rubro-Negra registrou aproximadamente 17.000 µs para o maior conjunto, enquanto a ABB atingiu cerca de 60.000.000 µs.
+
+Na remoção, os resultados também evidenciaram uma diferença expressiva: aproximadamente 25.000 µs para a Árvore Rubro-Negra e 40.000.000 µs para a ABB, considerando 100.000 elementos.
+
+Esses resultados reforçam que a vantagem do balanceamento não se limita ao desempenho de uma operação isolada. Quando diversas operações são executadas, a diferença entre as estruturas se torna ainda mais significativa, especialmente nos conjuntos maiores.
+
+---
+
+### 10.3 Análise do número de rotações
+
+![Gráfico mostrando a média de rotações em relação à quantidade de elementos inseridos](./resultados/graficos/comparacao_rotacoes.png)
+
+O experimento de contabilização de rotações permite analisar o custo estrutural necessário para manter o balanceamento da Árvore Rubro-Negra durante as inserções.
+
+Os resultados apresentaram médias de 0,983, 0,9976 e 0,99969 para conjuntos de 1.000, 10.000 e 100.000 elementos, respectivamente. Os valores foram iguais para as ordens crescente e decrescente.
+
+Observa-se que a média se aproxima de uma rotação por inserção conforme aumenta a quantidade de elementos, sem apresentar crescimento proporcional ao tamanho da árvore.
+
+As rotações são operações utilizadas para reorganizar os nós sem comprometer as propriedades de árvore binária de busca. Embora representem um custo adicional durante as modificações, elas contribuem para evitar a degeneração da estrutura.
+
+Dessa forma, os resultados demonstram que a Árvore Rubro-Negra consegue manter seu balanceamento com uma média reduzida de rotações por inserção, mesmo para conjuntos maiores de elementos.
+
+---
+
+### 10.4 Verificação das propriedades da Árvore Rubro-Negra
+
+![Tabela de verificação das propriedades da ARN](./resultados/graficos/tabela_verificacao.png)
+
+A verificação das propriedades da Árvore Rubro-Negra foi realizada para avaliar se as operações implementadas preservam as condições necessárias para garantir o balanceamento da estrutura.
+
+Foram consideradas as cinco propriedades fundamentais: cores válidas para os nós, raiz preta, folhas nulas pretas, ausência de nós vermelhos consecutivos e igualdade da quantidade de nós pretos em todos os caminhos da raiz até as folhas.
+
+Os testes foram realizados para conjuntos de 1.000, 10.000 e 100.000 elementos, considerando inserções em ordem crescente e decrescente. A verificação ocorreu em dois momentos: após as operações de inserção e após as operações de remoção.
+
+Em todos os cenários, as cinco propriedades foram aprovadas, indicando que a estrutura permaneceu válida após as modificações.
+
+Esses resultados demonstram que os mecanismos de balanceamento implementados estão funcionando corretamente, preservando as propriedades fundamentais da Árvore Rubro-Negra mesmo diante de diferentes quantidades e ordens de inserção.
+
+---
+
+### 10.5 Teste de persistência
+
+![Tabela de comparação do experimento de persistência](./resultados/graficos/tabela_persistencia.png)
+
+O experimento de persistência teve como objetivo verificar se a estrutura da Árvore Rubro-Negra poderia ser armazenada em arquivo binário e posteriormente reconstruída sem perda de informações.
+
+Foram realizados testes com árvores contendo 1.000, 10.000 e 100.000 elementos. Em cada cenário, a árvore original foi salva em arquivo binário e, posteriormente, carregada em uma nova estrutura.
+
+A comparação entre as árvores original e reconstruída considerou a altura, a quantidade de nós e a identidade estrutural, incluindo a organização dos nós e suas respectivas cores.
+
+Os resultados demonstraram que, em todos os cenários, as alturas e as quantidades de nós permaneceram iguais após o carregamento. Além disso, a comparação estrutural confirmou que as árvores reconstruídas eram idênticas às originais.
+
+Portanto, o experimento demonstrou que o processo de serialização e desserialização preserva corretamente a estrutura da Árvore Rubro-Negra, permitindo armazenar e recuperar os dados sem comprometer suas propriedades.
+
+---
+
+### 10.6 Análise geral dos resultados
+
+Considerando os resultados apresentados, observa-se que a Árvore Rubro-Negra apresenta vantagens significativas em relação à ABB convencional quando submetida a sequências ordenadas de inserção.
+
+A ABB apresentou crescimento linear de altura nos cenários avaliados, atingindo uma estrutura degenerada. Esse comportamento afetou diretamente o desempenho das operações de busca, inserção e remoção, provocando aumentos expressivos nos tempos médios e totais.
+
+Por outro lado, a Árvore Rubro-Negra manteve alturas reduzidas em todos os experimentos, com valores de 17, 24 e 31 para conjuntos de 1.000, 10.000 e 100.000 elementos, respectivamente. Os resultados também permaneceram dentro do limite teórico de altura dessa estrutura.
+
+Os testes de propriedades demonstraram que a implementação preservou todas as condições necessárias após as operações de inserção e remoção. Além disso, o teste de persistência confirmou que as árvores puderam ser salvas e recuperadas sem alterações em sua estrutura, altura ou quantidade de nós.
+
+Outro resultado relevante foi a média de rotações, que permaneceu próxima de uma rotação por inserção, mesmo com o aumento da quantidade de elementos. Isso demonstra que o balanceamento foi mantido sem um crescimento expressivo dessa média.
+
+Portanto, os experimentos demonstram que a Árvore Rubro-Negra é uma estrutura mais eficiente e previsível para operações de busca, inserção e remoção nos cenários avaliados, especialmente quando comparada a uma ABB convencional submetida a sequências ordenadas de inserção.

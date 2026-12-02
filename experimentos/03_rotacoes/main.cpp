@@ -24,16 +24,20 @@ void testar_rotacoes(int quantidade, bool crescente){
         inserir(arvore, v);
     }
 
+    double media = (double)total_rotacoes / quantidade;
+
     cout << "N = " << quantidade << " (" << ordem << ") -> "
-         << "Total de rotacoes: " << total_rotacoes << "\n";
+         << "Total de rotacoes: " << total_rotacoes
+         << " | Media por insercao: " << media << "\n";
 
     salvar_csv(
         "resultados/dados/rotacoes.csv",
-        "quantidade,ordem,total_rotacoes",
+        "quantidade,ordem,total_rotacoes,media_por_insercao",
         {
             to_string(quantidade),
             ordem,
             to_string(total_rotacoes),
+            to_string(media)
         }
     );
 
