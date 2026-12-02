@@ -1,0 +1,11 @@
+# Executáveis
+*.exe
+*.out
+*.o
+
+# Arquivos temporários de compilação
+*.obj
+*.dll
+
+# Arquivos de configuração do Visual Studio
+.vs/

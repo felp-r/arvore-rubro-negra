@@ -5,6 +5,10 @@
 **Período:** 2º semestre / 2026  
 **Professor:** Sávio S. Dias
 
+**Integrantes:**
+- Felipe Cesar Rodrigues - 2026003243
+- Pedro Lucas Pires Raimundo - 2026005800
+
 ---
 
 ## 1. Visão Geral do Trabalho
@@ -80,7 +84,6 @@ struct NoFLA {
     struct NoFLA *dir;
     struct NoFLA *pai;
 };
-
 ```
 
 ## 5. Operações Obrigatórias
@@ -216,7 +219,194 @@ A comparação deve considerar:
 
 ---
 
-## 9. Resultados Esperados
+## 9. Compilação e Execução
+
+Esta seção apresenta os requisitos e os comandos necessários para compilar e executar o programa principal, os testes unitários e os experimentos desenvolvidos.
+
+### 9.1 Requisitos
+
+Para compilar o projeto, é necessário ter um compilador C++ instalado.
+
+Os comandos apresentados nesta documentação utilizam o compilador `g++` e o padrão C++17.
+
+Para verificar se o compilador está disponível, execute:
+
+```bash
+g++ --version
+```
+
+Os exemplos utilizam comandos compatíveis com ambientes Linux e terminais que permitem a execução de comandos `g++`.
+
+### 9.2 Programa principal
+
+O programa principal é responsável por inicializar a estrutura de dados e gerenciar o fluxo de interação com o usuário por meio do menu da Árvore Rubro-Negra.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    main.cpp \
+    src/arvore_rn/*.cpp \
+    -o programa_principal
+```
+
+**Execução:**
+
+```bash
+./programa_principal
+```
+
+Após a execução, o menu interativo será apresentado, permitindo realizar as operações disponíveis na Árvore Rubro-Negra.
+
+### 9.3 Testes unitários
+
+Os testes unitários verificam o funcionamento das operações implementadas na Árvore Rubro-Negra, permitindo identificar erros e validar o comportamento da estrutura.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    testes/teste_unitario.cpp \
+    src/arvore_rn/*.cpp \
+    -o teste
+```
+
+**Execução:**
+
+```bash
+./teste
+```
+
+O programa executará os testes definidos no arquivo `teste_unitario.cpp` e apresentará os resultados obtidos.
+
+### 9.4 Experimentos
+
+Os experimentos comparam o comportamento da Árvore Rubro-Negra com o de uma Árvore Binária de Busca comum (ABB), considerando diferentes características e operações.
+
+Os resultados são armazenados em arquivos CSV para posterior análise e geração de gráficos.
+
+#### 9.4.1 Experimento de comparação de altura
+
+**Objetivo:** comparar a altura da Árvore Rubro-Negra com a altura de uma ABB comum para diferentes quantidades de chaves inseridas em ordem crescente e decrescente.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    experimentos/01_altura/main.cpp \
+    experimentos/comum/*.cpp \
+    src/arvore_abb/*.cpp \
+    src/arvore_rn/*.cpp \
+    -o altura
+```
+
+**Execução:**
+
+```bash
+./altura
+```
+
+**Resultado esperado:** geração ou atualização dos arquivos CSV contendo as alturas das árvores para as diferentes quantidades e ordens de inserção avaliadas.
+
+#### 9.4.2 Experimento de desempenho
+
+**Objetivo:** comparar os tempos de execução das operações de inserção, busca e remoção na Árvore Rubro-Negra e na ABB.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    experimentos/02_desempenho/main.cpp \
+    experimentos/comum/*.cpp \
+    src/arvore_abb/*.cpp \
+    src/arvore_rn/*.cpp \
+    -o desempenho
+```
+
+**Execução:**
+
+```bash
+./desempenho
+```
+
+**Resultado esperado:** geração ou atualização dos arquivos CSV contendo os tempos de execução das operações avaliadas.
+
+#### 9.4.3 Experimento de rotações
+
+**Objetivo:** contabilizar o número de rotações realizadas durante as inserções na Árvore Rubro-Negra e analisar seu comportamento para diferentes quantidades de chaves.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    experimentos/03_rotacoes/main.cpp \
+    experimentos/comum/*.cpp \
+    src/arvore_abb/*.cpp \
+    src/arvore_rn/*.cpp \
+    -o rotacao
+```
+
+**Execução:**
+
+```bash
+./rotacao
+```
+
+**Resultado esperado:** geração ou atualização dos arquivos CSV contendo os resultados referentes ao número de rotações realizadas.
+
+#### 9.4.4 Experimento de verificação das propriedades
+
+**Objetivo:** verificar se as cinco propriedades da Árvore Rubro-Negra são respeitadas após as operações realizadas nos experimentos.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    experimentos/04_verificacao/main.cpp \
+    experimentos/comum/*.cpp \
+    src/arvore_abb/*.cpp \
+    src/arvore_rn/*.cpp \
+    -o verificacao
+```
+
+**Execução:**
+
+```bash
+./verificacao
+```
+
+**Resultado esperado:** apresentação ou registro dos resultados das verificações realizadas, permitindo identificar se as propriedades da Árvore Rubro-Negra foram respeitadas nas instâncias avaliadas.
+
+#### 9.4.5 Experimento de persistência
+
+**Objetivo:** avaliar o salvamento e o carregamento da Árvore Rubro-Negra em arquivo binário, comparando a árvore original com a árvore carregada.
+
+**Compilação:**
+
+```bash
+g++ -std=c++17 -Iinclude \
+    experimentos/05_persistencia/main.cpp \
+    experimentos/comum/*.cpp \
+    src/arvore_rn/*.cpp \
+    -o persistencia
+```
+
+**Execução:**
+
+```bash
+./persistencia
+```
+
+**Resultado esperado:** apresentação ou registro dos resultados da comparação entre a árvore original e a árvore carregada, considerando os critérios definidos no experimento.
+
+### 9.5 Observações
+
+- Os arquivos executáveis são gerados no diretório atual, utilizando os nomes definidos nos comandos de compilação.
+- Os arquivos CSV são utilizados para armazenar os resultados dos experimentos e podem ser analisados posteriormente pelos scripts de geração de gráficos.
+- A execução de cada experimento é independente, permitindo avaliar individualmente os resultados obtidos.
+- Caso os arquivos CSV sejam acumulados entre diferentes execuções, é necessário considerar essa característica durante a análise dos resultados.
+
+## 10. Resultados Esperados
 
 Os resultados dos experimentos devem ser apresentados por meio de tabelas e gráficos.
 
@@ -229,7 +419,7 @@ Devem ser incluídos:
 
 ---
 
-## 10. Requisitos de Implementação e Apresentação
+## 11. Requisitos de Implementação e Apresentação
 
 - Utilizar C ou C++ puro, sem dependências externas.
 - Restringir ao máximo o uso de bibliotecas e algoritmos padrão da linguagem.
