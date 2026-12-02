@@ -3,9 +3,16 @@
 *.out
 *.o
 
-# Arquivos temporários de compilação
-*.obj
-*.dll
+# Executáveis compilados
+*.exe
+*.out
+*.o
 
-# Arquivos de configuração do Visual Studio
-.vs/
+# Executáveis sem extensão (Linux)
+altura
+desempenho
+persistencia
+programa_principal
+rotacao
+teste
+verificacao
